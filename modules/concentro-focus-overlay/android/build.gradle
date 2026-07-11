@@ -1,0 +1,25 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.fatorange.concentro'
+version = '1.0.0'
+
+android {
+  namespace "com.fatorange.concentro.focusoverlay"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+}
+
+repositories {
+  google()
+  mavenCentral()
+}
+
+dependencies {
+  api 'com.android.billingclient:billing:6.2.1'
+  api 'com.android.billingclient:billing-ktx:6.2.1'
+}

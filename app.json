@@ -19,7 +19,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.fatorange.concentro"
     },
     "web": {
       "output": "static",
@@ -27,6 +28,19 @@
     },
     "plugins": [
       "expo-router",
+      "./plugins/with-concentro-focus-overlay",
+      ["@morrowdigital/watermelondb-expo-plugin", { "disableJsi": true }],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "2.0.21",
+            "packagingOptions": {
+              "pickFirst": ["**/libc++_shared.so"]
+            }
+          }
+        }
+      ],
       [
         "expo-splash-screen",
         {
@@ -43,6 +57,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "76e03fbc-44a2-49e4-b80f-3de16e81c0d9"
+      }
     }
   }
 }
